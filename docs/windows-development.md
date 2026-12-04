@@ -24,12 +24,12 @@ Android Studio는 필수가 아니며 이 프로젝트 초기화 때 설치하�
 ```powershell
 Set-Location 'C:\Users\cotjs\workspace\ebook_viewer'
 . ./scripts/android-env.ps1
-./gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug ktlintCheck --dependency-verification strict
+./gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :reader-core:test :app:lintDebug ktlintCheck --dependency-verification strict
 ```
 
 ktlintCheck는 읽기 전용이고 ktlintFormat은 명시적으로 요청할 때만 실행한다. 의존성 lockfile/verification-metadata를 정상 검증하며 일반 검사에서 다시 생성하거나 검증을 끄지 않는다. 변경 승인 후에만 공식 출처를 대조해 잠금/해시를 갱신한다.
 
-debug APK는 app/build/outputs/apk/debug/app-debug.apk, 계측 APK는 app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk다. debug는 개발용이고 정식 서명 APK가 아니다. 보고서는 app/build/reports와 app/build/test-results에 있다. [캐시 정리](maintenance.md) 뒤 첫 빌드는 중간 산출물을 다시 생성한다.
+debug APK는 app/build/outputs/apk/debug/app-debug.apk, 계측 APK는 app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk다. debug는 개발용이고 정식 서명 APK가 아니다. 보고서는 app/build/reports, app/build/test-results, reader-core/build/test-results에 있다. [캐시 정리](maintenance.md) 뒤 첫 빌드는 중간 산출물을 다시 생성한다.
 
 ## 필요한 기기 검사
 

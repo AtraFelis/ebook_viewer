@@ -19,6 +19,9 @@ import android.os.ParcelFileDescriptor
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.text.PageTextClient
+import dev.example.ebookviewer.reader.text.PageTextService
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

@@ -10,6 +10,12 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.ImageButton
+import dev.example.ebookviewer.data.Bookshelf
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.LibraryRepository
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.library.LibraryWorkflow
+import dev.example.ebookviewer.ui.ReaderStyle
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

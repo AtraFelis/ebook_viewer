@@ -26,7 +26,7 @@
 - **표현 변경:** 기능은 구현됐지만 Figma의 배치·스타일·안내 방식은 아직 적용되지 않음.
 - **프로토타입 예시:** Figma에서 대표 상태를 보여 주는 연결이며 실제 앱 기능이나 완전한 상태 저장을 의미하지 않음.
 
-주요 근거: [MainActivity](../app/src/main/java/dev/example/ebookviewer/MainActivity.kt), [PdfCanvasView](../app/src/main/java/dev/example/ebookviewer/PdfCanvasView.kt), [페이지 이동](../app/src/main/java/dev/example/ebookviewer/PageJumpDialog.kt), [북마크 저장](../app/src/main/java/dev/example/ebookviewer/Bookmark.kt), [페이지 배치](../app/src/main/java/dev/example/ebookviewer/PageLayoutDialog.kt), [배경색](../app/src/main/java/dev/example/ebookviewer/BackgroundSettingsDialog.kt), [표시 설정 UI](../app/src/main/java/dev/example/ebookviewer/DisplaySettingsDialog.kt), [표시 설정 모델](../app/src/main/java/dev/example/ebookviewer/DisplaySettings.kt).
+주요 근거: [MainActivity](../app/src/main/java/dev/example/ebookviewer/MainActivity.kt), [PdfCanvasView](../app/src/main/java/dev/example/ebookviewer/reader/PdfCanvasView.kt), [페이지 이동](../app/src/main/java/dev/example/ebookviewer/reader/PageJumpDialog.kt), [북마크 저장](../app/src/main/java/dev/example/ebookviewer/data/Bookmark.kt), [페이지 배치](../app/src/main/java/dev/example/ebookviewer/settings/PageLayoutDialog.kt), [배경색](../app/src/main/java/dev/example/ebookviewer/settings/BackgroundSettingsDialog.kt), [표시 설정 UI](../app/src/main/java/dev/example/ebookviewer/settings/DisplaySettingsDialog.kt), [표시 설정 모델](../app/src/main/java/dev/example/ebookviewer/settings/DisplaySettings.kt).
 
 ## 승인된 방향과 결정 이유
 
@@ -261,7 +261,7 @@
 
 ### 오류 유형별 복구 계약
 
-[PdfFailure](../app/src/main/java/dev/example/ebookviewer/PdfFailure.kt), MainActivity의 `documentFailed`/`requestPage`/`showDisplaySettings`, 플랫폼 다이얼로그 저장 흐름을 기준 소스에서 다시 읽었다. 오류별 실제 동작을 다음처럼 구분한다.
+[PdfFailure](../app/src/main/java/dev/example/ebookviewer/reader/render/PdfFailure.kt), MainActivity의 `documentFailed`/`requestPage`/`showDisplaySettings`, 플랫폼 다이얼로그 저장 흐름을 기준 소스에서 다시 읽었다. 오류별 실제 동작을 다음처럼 구분한다.
 
 - 파일 접근 권한 소실/위치 변경: 문서 목록에서 기존 기록을 유지하고 ‘다시 선택’을 우선 제공한다. 선택은 Android SAF로 진행하며 취소하면 기존 기록을 지우거나 다른 문서로 바꾸지 않는다. 단순 재시도가 권한을 되살린다고 설명하지 않는다.
 - 일시적 열기 실패/시간 초과: ‘다시 시도’와 목록 복귀를 제공한다. 재시도는 사용자의 행동으로 시작하고 실패 반복을 자동 루프로 만들지 않는다. 현재 소스에도 재시도/다시 선택 경로가 있다.

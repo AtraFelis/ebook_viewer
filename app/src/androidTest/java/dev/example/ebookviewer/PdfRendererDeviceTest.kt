@@ -16,6 +16,14 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.RenderState
+import dev.example.ebookviewer.reader.core.DocumentLayout
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.core.Tile
+import dev.example.ebookviewer.reader.core.visibleTiles
+import dev.example.ebookviewer.reader.render.PdfWorker
 import java.io.File
 import java.io.FileDescriptor
 import java.io.IOException

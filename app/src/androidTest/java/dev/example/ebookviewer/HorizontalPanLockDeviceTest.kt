@@ -9,6 +9,13 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.widget.ImageButton
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.LibraryRepository
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.core.PageSize
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService

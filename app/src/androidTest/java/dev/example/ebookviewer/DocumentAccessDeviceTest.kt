@@ -11,6 +11,17 @@ import android.os.SystemClock
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.core.PageSizeMode
+import dev.example.ebookviewer.reader.render.PdfDocumentSource
+import dev.example.ebookviewer.reader.render.PdfFailure
+import dev.example.ebookviewer.reader.render.PdfOpenRequest
+import dev.example.ebookviewer.reader.render.PdfSourceException
+import dev.example.ebookviewer.reader.render.PdfWorker
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.CountDownLatch

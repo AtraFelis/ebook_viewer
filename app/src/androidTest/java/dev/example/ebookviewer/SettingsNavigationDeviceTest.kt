@@ -9,6 +9,11 @@ import android.view.ViewTreeObserver
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.data.ReaderSettingsRepository
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.DocumentLayout
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit

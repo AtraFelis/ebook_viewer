@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ebook Viewer 앱 구조</title>
+  <style>
+    :root {
+      --paper: #f5f6f8;
+      --ink: #20252d;
+      --muted: #626c79;
+      --rule: #d9dee5;
+      --sans: system-ui, "Malgun Gothic", sans-serif;
+      --mono: "Cascadia Mono", Consolas, "Malgun Gothic", monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    main { width: min(1344px, 100%); margin-inline: auto; padding: 44px 24px 24px; min-width: 0; }
+    header { padding: 0 12px 22px; }
+    .eyebrow { margin: 0 0 8px; color: #20499e; font: 600 12px var(--mono); letter-spacing: .13em; }
+    h1 { margin: 0; font: 600 clamp(28px, 4vw, 42px)/1.2 var(--sans); letter-spacing: -.04em; }
+    .intro { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .diagram-container { width: 100%; max-width: 100%; overflow-x: auto; }
+    .diagram-container:focus-visible { outline: 2px solid #285bc5; outline-offset: 4px; }
+    svg { display: block; width: 100%; min-width: 1280px; }
+    svg text { font-family: var(--sans); fill: var(--ink); }
+    .zone-title { font-size: 16px; font-weight: 650; }
+    .track, .zone-note, .legend { fill: var(--muted); font-size: 13px; }
+    .track { font-weight: 650; letter-spacing: .06em; }
+    .tag { fill: var(--muted); font: 600 10px var(--mono); letter-spacing: .08em; }
+    .node-title { font-size: 17px; font-weight: 650; }
+    .node-detail { fill: var(--muted); font-size: 12px; }
+    .code { font-family: var(--mono); }
+    .flow { fill: var(--muted); font-size: 10px; font-weight: 650; }
+    .focus-text { fill: #20499e; }
+    @media (max-width: 600px) { main { padding: 26px 16px 16px; } header { padding-inline: 0; } }
+    @media print { main { padding: 0; } .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">ANDROID / KOTLIN</p>
+      <h1>Ebook Viewer 앱 구조</h1>
+      <p class="intro">PDF 가져오기, 화면 렌더링, 이어 읽기 저장이 모두 기기에서 이루어지는 오프라인 뷰어입니다.</p>
+    </header>
+    <div class="diagram-container" role="region" aria-label="가로로 스크롤할 수 있는 앱 구조도" tabindex="0">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-labelledby="ebook-viewer-architecture-title ebook-viewer-architecture-desc">
+        <title id="ebook-viewer-architecture-title">Ebook Viewer 앱 구조</title>
+        <desc id="ebook-viewer-architecture-desc">Android 앱이 선택한 PDF를 내부에 복사해 가시 타일로 렌더링하고, 순수 Kotlin 코어로 페이지 배치와 확대를 계산하며, 읽기 위치와 책장을 기기에 저장하는 구조입니다.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#626c79"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#285bc5"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#20499e"/></marker>
+        </defs>
+
+        <rect width="1280" height="720" fill="#f5f6f8"/>
+        <rect x="236" y="48" width="784" height="504" rx="8" fill="#eff1f4" stroke="#7b8697" stroke-dasharray="5 4"/>
+        <rect x="264" y="36" width="176" height="24" rx="2" fill="#f5f6f8"/>
+        <text x="276" y="53" class="zone-title"><tspan class="code">:app</tspan> · Android 앱</text>
+        <text x="260" y="112" class="track">PDF 읽기 흐름</text>
+        <text x="260" y="332" class="track">화면 전환과 읽기 상태</text>
+
+        <!-- Connectors are painted before masks and nodes. -->
+        <g fill="none" stroke-width="1.6">
+          <line x1="192" y1="204" x2="260" y2="204" stroke="#20499e" marker-end="url(#arrow-link)"/>
+          <line x1="448" y1="204" x2="516" y2="204" stroke="#285bc5" marker-end="url(#arrow-accent)"/>
+          <line x1="708" y1="184" x2="780" y2="184" stroke="#285bc5" marker-end="url(#arrow-accent)"/>
+          <line x1="780" y1="224" x2="708" y2="224" stroke="#626c79" marker-end="url(#arrow)"/>
+          <line x1="996" y1="204" x2="1056" y2="204" stroke="#626c79" marker-end="url(#arrow)"/>
+          <line x1="516" y1="420" x2="448" y2="420" stroke="#626c79" marker-end="url(#arrow)"/>
+          <path d="M708,400 H860 Q868,400 868,392 V264" stroke="#626c79" marker-end="url(#arrow)"/>
+          <line x1="708" y1="440" x2="780" y2="440" stroke="#626c79" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="200" y="181" width="52" height="15" rx="2" fill="#f5f6f8"/>
+          <text x="226" y="192" class="flow focus-text">가져오기</text>
+          <rect x="454" y="181" width="56" height="15" rx="2" fill="#eff1f4"/>
+          <text x="482" y="192" class="flow">파일 열기</text>
+          <rect x="714" y="161" width="60" height="15" rx="2" fill="#eff1f4"/>
+          <text x="744" y="172" class="flow focus-text">비트맵 타일</text>
+          <rect x="714" y="201" width="60" height="15" rx="2" fill="#eff1f4"/>
+          <text x="744" y="212" class="flow">타일 요청</text>
+          <rect x="1001" y="181" width="50" height="15" rx="2" fill="#f5f6f8"/>
+          <text x="1026" y="192" class="flow">계산 호출</text>
+          <rect x="452" y="397" width="60" height="15" rx="2" fill="#eff1f4"/>
+          <text x="482" y="408" class="flow">조회·저장</text>
+        </g>
+
+        <g aria-label="Android 파일 선택기">
+          <rect x="36" y="144" width="156" height="120" rx="6" fill="#f5f6f8" stroke="#7b8697" stroke-dasharray="5 4"/>
+          <text x="52" y="168" class="tag">ANDROID SAF</text>
+          <text x="52" y="202" class="node-title">파일 선택기</text>
+          <text x="52" y="226" class="node-detail">원본 PDF의 URI</text>
+        </g>
+        <g aria-label="앱 전용 PDF 사본">
+          <rect x="260" y="144" width="188" height="120" rx="6" fill="#ffffff" stroke="#8a95a4"/>
+          <text x="276" y="168" class="tag">LOCAL FILE</text>
+          <text x="276" y="202" class="node-title">앱 전용 PDF 사본</text>
+          <text x="276" y="226" class="node-detail code">ManagedPdfFiles</text>
+          <text x="276" y="245" class="node-detail code">filesDir/documents</text>
+        </g>
+        <g aria-label="PdfWorker 백그라운드 렌더링">
+          <rect x="516" y="144" width="192" height="120" rx="6" fill="#eaf0fc" stroke="#285bc5" stroke-width="1.6"/>
+          <text x="532" y="168" class="tag focus-text">BACKGROUND</text>
+          <text x="532" y="202" class="node-title">PDF 렌더링</text>
+          <text x="532" y="226" class="node-detail code">PdfWorker · PdfRenderer</text>
+          <text x="532" y="245" class="node-detail">화면에 보이는 타일 우선</text>
+        </g>
+        <g aria-label="PdfCanvasView 본문 화면">
+          <rect x="780" y="144" width="216" height="120" rx="6" fill="#ffffff" stroke="#285bc5" stroke-width="1.6"/>
+          <text x="796" y="168" class="tag focus-text">VIEW / CANVAS</text>
+          <text x="796" y="202" class="node-title">본문 화면</text>
+          <text x="796" y="226" class="node-detail code">PdfCanvasView</text>
+          <text x="796" y="245" class="node-detail">연속 스크롤 · 확대 · 타일 캐시</text>
+        </g>
+        <g aria-label="reader-core 모듈">
+          <rect x="1056" y="144" width="188" height="120" rx="6" fill="#ffffff" stroke="#8a95a4"/>
+          <text x="1072" y="168" class="tag">KOTLIN / JVM</text>
+          <text x="1072" y="202" class="node-title code">:reader-core</text>
+          <text x="1072" y="226" class="node-detail">페이지 배치 · 여백 자르기</text>
+          <text x="1072" y="245" class="node-detail">확대 좌표 · 가시 타일 계산</text>
+        </g>
+
+        <g aria-label="AtomicFile 로컬 기록 저장소">
+          <rect x="260" y="360" width="188" height="120" rx="6" fill="#ffffff" stroke="#8a95a4"/>
+          <text x="276" y="384" class="tag">LOCAL / ATOMICFILE</text>
+          <text x="276" y="418" class="node-title">읽기 기록과 서재</text>
+          <text x="276" y="442" class="node-detail code">DocumentLibrary</text>
+          <text x="276" y="461" class="node-detail">페이지 · 내부 위치 · 확대율</text>
+        </g>
+        <g aria-label="MainActivity 화면 흐름">
+          <rect x="516" y="360" width="192" height="120" rx="6" fill="#ffffff" stroke="#8a95a4"/>
+          <text x="532" y="384" class="tag">APP UI</text>
+          <text x="532" y="418" class="node-title">홈 · 책장 · 설정</text>
+          <text x="532" y="442" class="node-detail code">MainActivity</text>
+          <text x="532" y="461" class="node-detail">문서 열기 · 이어 읽기 연결</text>
+        </g>
+        <g aria-label="격리 프로세스의 표지·본문 텍스트 서비스">
+          <rect x="780" y="424" width="216" height="104" rx="6" fill="#ffffff" stroke="#7b8697" stroke-dasharray="5 4"/>
+          <text x="796" y="448" class="tag">ISOLATED PROCESSES</text>
+          <text x="796" y="480" class="node-title">표지 · 본문 텍스트</text>
+          <text x="796" y="506" class="node-detail">표지 생성과 현재 페이지 읽기</text>
+        </g>
+
+        <line x1="36" y1="584" x2="1244" y2="584" stroke="#d9dee5"/>
+        <g class="legend">
+          <line x1="36" y1="618" x2="64" y2="618" stroke="#285bc5" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+          <text x="76" y="623" class="legend">주 렌더링 흐름</text>
+          <line x1="264" y1="618" x2="292" y2="618" stroke="#626c79" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <text x="304" y="623" class="legend">앱 내부 호출·조회</text>
+          <line x1="516" y1="618" x2="544" y2="618" stroke="#626c79" stroke-dasharray="5 4" stroke-width="1.6" marker-end="url(#arrow)"/>
+          <text x="556" y="623" class="legend">격리 서비스 요청</text>
+        </g>
+        <text x="36" y="676" class="zone-note">이어 읽기는 페이지 내부의 상대 위치와 확대율을 저장해, 화면 크기가 바뀌어도 같은 문서 지점으로 복귀합니다.</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

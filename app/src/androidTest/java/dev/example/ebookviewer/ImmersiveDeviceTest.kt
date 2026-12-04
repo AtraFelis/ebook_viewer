@@ -11,6 +11,8 @@ import android.view.View
 import android.view.WindowInsets
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.data.ReaderSettingsRepository
 import java.io.DataOutputStream
 import java.io.File
 import java.util.concurrent.CountDownLatch
