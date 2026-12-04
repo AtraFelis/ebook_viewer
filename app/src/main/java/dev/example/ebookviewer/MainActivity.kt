@@ -26,6 +26,44 @@ import android.widget.ListView
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import dev.example.ebookviewer.data.Bookmark
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.data.import
+import dev.example.ebookviewer.data.importPdfs
+import dev.example.ebookviewer.data.selectedPdfUris
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.library.DocumentRecoveryDialog
+import dev.example.ebookviewer.library.LibraryManagement
+import dev.example.ebookviewer.library.LibraryWorkflow
+import dev.example.ebookviewer.library.ReaderHomeView
+import dev.example.ebookviewer.reader.PageCropPreview
+import dev.example.ebookviewer.reader.PageNumberView
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.ReaderToolsView
+import dev.example.ebookviewer.reader.ReadingWindow
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.pageJumpDialog
+import dev.example.ebookviewer.reader.render.PdfFailure
+import dev.example.ebookviewer.reader.render.PdfOpenRequest
+import dev.example.ebookviewer.reader.render.PdfWorker
+import dev.example.ebookviewer.reader.text.PageTextClient
+import dev.example.ebookviewer.settings.DisplaySettings
+import dev.example.ebookviewer.settings.DisplayWindow
+import dev.example.ebookviewer.settings.EditableSettingsForm
+import dev.example.ebookviewer.settings.ReaderTheme
+import dev.example.ebookviewer.settings.ViewSettings
+import dev.example.ebookviewer.settings.ViewSettingsDialog
+import dev.example.ebookviewer.settings.backgroundSettingsDialog
+import dev.example.ebookviewer.settings.displaySettingsDialog
+import dev.example.ebookviewer.settings.iconResource
+import dev.example.ebookviewer.settings.isDark
+import dev.example.ebookviewer.settings.pageCropDialog
+import dev.example.ebookviewer.settings.pageLayoutDialog
+import dev.example.ebookviewer.ui.ReaderStyle
+import dev.example.ebookviewer.ui.readerFormBody
+import dev.example.ebookviewer.ui.readerFormDialog
+import dev.example.ebookviewer.ui.readerListAdapter
 import java.io.File
 
 class MainActivity : Activity() {
@@ -35,6 +73,7 @@ class MainActivity : Activity() {
     private lateinit var homeStatus: TextView
     private lateinit var retryButton: Button
     private lateinit var reselectButton: Button
+
     private data class FailedOpen(
         val uri: String?,
         val viewport: Bundle?,
@@ -42,6 +81,7 @@ class MainActivity : Activity() {
         val relink: String?,
         val synthetic: Boolean
     )
+
     private var failedOpen: FailedOpen? = null
     private var recoveryDialog: Dialog? = null
     private var recoveryMessage: Int? = null
@@ -75,7 +115,9 @@ class MainActivity : Activity() {
     private var orientationSettingsOpen = false
     private var orientationPopup: android.widget.PopupWindow? = null
     private var quickOrientationOpen = false
+
     private enum class SettingsFormKind { BACKGROUND, DISPLAY, LAYOUT, CROP }
+
     private var settingsFormKind: SettingsFormKind? = null
     private var editableSettingsForm: EditableSettingsForm? = null
     private var pendingLayoutDraft: Bundle? = null
@@ -93,7 +135,9 @@ class MainActivity : Activity() {
     private lateinit var pageIndicator: PageNumberView
     private lateinit var bookmarksButton: Button
     private var pageNumbersVisible = false
+
     private data class PageTarget(val page: Int, val y: Double? = null)
+
     private var pendingNavigation: PageTarget? = null
     private var reading = false
     private var orientationMode = OrientationMode.AUTO
@@ -1249,6 +1293,7 @@ class MainActivity : Activity() {
         val generation = ++viewSettingsGeneration
         fun live() =
             !isDestroyed && !isFinishing && viewSettingsOpen && generation == viewSettingsGeneration
+
         fun failed() {
             if (live()) {
                 viewSettingsOpen = false

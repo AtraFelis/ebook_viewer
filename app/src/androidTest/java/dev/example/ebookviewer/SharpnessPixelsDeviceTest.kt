@@ -6,6 +6,9 @@ import android.graphics.Matrix
 import android.graphics.Rect
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.core.Tile
+import dev.example.ebookviewer.reader.render.PdfWorker
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService

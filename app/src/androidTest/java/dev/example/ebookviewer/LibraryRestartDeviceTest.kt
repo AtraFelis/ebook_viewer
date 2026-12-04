@@ -2,6 +2,12 @@ package dev.example.ebookviewer
 
 import android.net.Uri
 import android.os.Process
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.LibraryRepository
+import dev.example.ebookviewer.data.ReadingRecordsCodec
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.core.PageSizeMode
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

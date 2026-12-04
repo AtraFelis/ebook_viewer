@@ -14,6 +14,13 @@ import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.data.ReaderSettingsRepository
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.settings.BackgroundSettings
+import dev.example.ebookviewer.settings.DisplaySettings
+import dev.example.ebookviewer.settings.ReaderTheme
+import dev.example.ebookviewer.settings.isDark
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

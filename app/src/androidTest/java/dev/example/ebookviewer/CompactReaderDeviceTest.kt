@@ -13,6 +13,9 @@ import android.widget.Button
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
+import dev.example.ebookviewer.reader.ReaderToolsView
+import dev.example.ebookviewer.settings.ViewSettingsDialog
+import dev.example.ebookviewer.ui.ReaderStyle
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

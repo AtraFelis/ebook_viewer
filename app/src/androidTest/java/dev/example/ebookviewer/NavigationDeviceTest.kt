@@ -8,6 +8,17 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import dev.example.ebookviewer.data.Bookmark
+import dev.example.ebookviewer.data.BookmarkStore
+import dev.example.ebookviewer.data.ReaderSettingsRepository
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PageScrubberView
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.DocumentLayout
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.core.visibleTiles
+import dev.example.ebookviewer.ui.ReaderStyle
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

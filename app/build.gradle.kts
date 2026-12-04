@@ -78,6 +78,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":reader-core"))
     implementation(libs.kotlin.stdlib)
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit)

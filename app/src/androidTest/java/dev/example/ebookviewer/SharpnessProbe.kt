@@ -7,6 +7,11 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.WindowManager
 import android.widget.OverScroller
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.render.PdfWorker
+import dev.example.ebookviewer.reader.render.TileTiming
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicInteger

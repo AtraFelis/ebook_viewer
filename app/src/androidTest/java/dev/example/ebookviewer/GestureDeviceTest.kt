@@ -1,6 +1,9 @@
 package dev.example.ebookviewer
 
 import android.content.pm.ActivityInfo
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.ZoomLimits
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.math.ceil

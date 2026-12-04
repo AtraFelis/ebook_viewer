@@ -11,6 +11,14 @@ import android.os.SystemClock
 import android.util.AtomicFile
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import dev.example.ebookviewer.data.OrientationMode
+import dev.example.ebookviewer.data.ReaderSettingsRepository
+import dev.example.ebookviewer.reader.PageBackgroundAnalyzer
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.core.Tile
+import dev.example.ebookviewer.settings.BackgroundSettings
+import dev.example.ebookviewer.settings.DEFAULT_BACKGROUND_COLOR
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

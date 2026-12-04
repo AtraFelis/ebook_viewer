@@ -1,6 +1,15 @@
 # CHECKLIST.md — 완료 판정
 
-최종 갱신: 2026-11-07. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
+최종 갱신: 2026-12-04. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
+
+- [x] Antigravity 가져오기의 소스 JAR 2개 누락을 strict 모드에서 재현하고 Maven Central 대조 후 같은 요청·debug 빌드·단위 100개 통과. IDE 화면 재가져오기는 미확인. [검증 기록](docs/history/2026-12-04-03-antigravity-gradle-sources.md).
+
+- [x] 앱 구조도의 모듈 경계와 렌더링·저장 흐름을 소스와 대조하고 SVG 구조·배치, 데스크톱 표시 및 좁은 창 스크롤을 확인했다. [검증 기록](docs/history/2026-12-04-02-app-architecture-diagram.md).
+
+## 기능별 패키지와 읽기 코어 분리
+
+- [x] 기능별 패키지와 `:app` → `:reader-core` 의존성 구성. Kotlin/Gradle 버전과 기존 의존성 유지.
+- [x] 기존 단위100개(앱73·코어27), debug/계측/release 빌드, 두 Lint, ktlint, APK 식별자·매니페스트/DEX 검증. 실기기 미실행. [실행 이력](docs/history/2026-12-04-01-source-organization.md).
 
 ## 최근 목록 삭제·일반 설정 방향 후속
 

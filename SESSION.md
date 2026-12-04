@@ -1,8 +1,14 @@
 # SESSION.md — 세션 인수인계
 
-최종 갱신: 2026-11-07 (Asia/Seoul).
+최종 갱신: 2026-12-04 (Asia/Seoul).
 
 ## 현재 상태
+
+Antigravity의 `:reader-core:compileClasspath` 가져오기 실패를 동일한 소스 JAR 요청으로 재현했다. Maven Central 배포본과 공개 체크섬을 확인하고 소스 JAR 2개의 SHA-256을 등록했다. strict 소스 검증·debug 빌드·단위 100개가 통과했다. Antigravity 화면에서 재가져오기는 미확인이다. [검증 기록](docs/history/2026-12-04-03-antigravity-gradle-sources.md).
+
+현재 앱의 모듈 경계·PDF 렌더링·로컬 저장을 [앱 구조도](docs/architecture/ebook-viewer-architecture.html)로 정리했다. Diagram Design 검사와 Chrome 데스크톱·좁은 창 렌더를 확인했다. [검증 기록](docs/history/2026-12-04-02-app-architecture-diagram.md).
+
+`codex/organize-reader-source`에서 `:app`의 소스를 기능별 패키지로 정리하고 페이지 배치·크롭·줌·가시 타일 등의 계산을 독립 Kotlin/JVM `:reader-core`로 분리했다. 기존 단위 검사 100개(앱73·코어27), debug·계측·release 빌드, 두 Lint, ktlint, APK 설치 식별자 및 이동한 서비스의 매니페스트·DEX 일치 검사를 통과했다. 실기기 검사는 미실행이다. [구조](docs/development.md#소스-구조), [검증 기록](docs/history/2026-12-04-01-source-organization.md).
 
 PR #37 사용자 병합4e707f9을 확인했다. 변경5개를 ignored local-artifacts/recent-history-20261107에 백업하고 origin fetch 후 같은 체크아웃의 codex/recent-history-removal에서 후속을 진행한다. 사용자 docs/design.md/gradle.properties와 stash7개는 보존한다. 아래 PR #37 대기 문구는 당시 이력이다.
 

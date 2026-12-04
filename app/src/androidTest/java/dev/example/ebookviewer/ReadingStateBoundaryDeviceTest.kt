@@ -3,6 +3,13 @@ package dev.example.ebookviewer
 import android.app.Activity
 import android.net.Uri
 import android.view.View
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.LibraryRepository
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.core.PageSizeMode
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService

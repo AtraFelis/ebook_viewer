@@ -14,6 +14,12 @@ import android.os.SystemClock
 import android.view.FrameMetrics
 import android.view.Window
 import android.view.WindowManager
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.DocumentLayout
+import dev.example.ebookviewer.reader.core.visibleTiles
+import dev.example.ebookviewer.settings.BackgroundSettings
 import java.io.File
 import java.security.MessageDigest
 import java.util.Collections

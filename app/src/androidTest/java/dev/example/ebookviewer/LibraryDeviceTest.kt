@@ -5,6 +5,11 @@ import android.net.Uri
 import android.util.AtomicFile
 import android.widget.Button
 import android.widget.GridView
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.data.ReadingRecord
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

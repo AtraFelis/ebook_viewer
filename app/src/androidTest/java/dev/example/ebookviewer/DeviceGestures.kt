@@ -9,6 +9,8 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.visibleTiles
 import org.junit.Assert.assertTrue
 
 class DeviceGestures(

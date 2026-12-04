@@ -10,6 +10,16 @@ import android.os.SystemClock
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Button
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
+import dev.example.ebookviewer.reader.core.PageSize
+import dev.example.ebookviewer.reader.core.PageSizeMode
+import dev.example.ebookviewer.reader.core.Tile
+import dev.example.ebookviewer.reader.core.visibleTiles
+import dev.example.ebookviewer.settings.BackgroundSettings
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

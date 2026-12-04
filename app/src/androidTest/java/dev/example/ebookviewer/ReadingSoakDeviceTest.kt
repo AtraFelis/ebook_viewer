@@ -11,6 +11,11 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.util.AtomicFile
 import android.view.View
+import dev.example.ebookviewer.data.DocumentLibrary
+import dev.example.ebookviewer.data.ReadingPosition
+import dev.example.ebookviewer.diagnostics.SyntheticDocument
+import dev.example.ebookviewer.reader.PdfCanvasView
+import dev.example.ebookviewer.reader.core.PageLayoutSettings
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

@@ -4,6 +4,9 @@
 
 ## 주요 완료 근거
 
+- [2026-12-04 Antigravity의 Gradle 소스 검증](2026-12-04-03-antigravity-gradle-sources.md)
+- [2026-12-04 앱 구조도](2026-12-04-02-app-architecture-diagram.md)
+- [2026-12-04 기능별 패키지와 읽기 코어 분리](2026-12-04-01-source-organization.md)
 - [2026-11-07 최근 목록 삭제 분리·설정 방향](2026-11-07-04-recent-history-and-settings-orientation.md)
 - [2026-11-07 PR #37 파일 정리 리뷰 보완](2026-11-07-03-managed-storage-review-fixes.md)
 
