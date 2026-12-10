@@ -3,6 +3,15 @@
     <string name="library_confirm_delete">삭제</string>
     <string name="library_select_count">전체 선택 (%1$d)</string>
     <string name="library_add_documents">문서 추가</string>
+    <string name="library_add_to_named_shelf">‘%1$s’에 추가</string>
+    <string name="library_add_selected">선택한 %1$d개 추가</string>
+    <string name="library_transfer_added">‘%1$s’에 추가했어요.</string>
+    <string name="library_transfer_moved">‘%1$s’ 책장으로 이동했어요.</string>
+    <string name="library_view_shelf">책장 보기</string>
+    <string name="library_cancel">취소</string>
+    <string name="library_remove_document_question">앱에서 이 문서와 읽기 기록을 삭제할까요?</string>
+    <string name="library_remove_documents_question">앱에서 선택한 문서 %1$d개와 읽기 기록을 삭제할까요?</string>
+    <string name="library_remove_document_details">기기에 있는 원본 PDF는 남습니다.\n앱에 저장된 복사본이 삭제되고 모든 책장에서 빠집니다.</string>
     <string name="library_shelf_information">책장 정보 수정</string>
     <string name="library_edit_shelves">내 책장 편집</string>
     <string name="library_reorder_shelves">순서 바꾸기</string>
@@ -85,7 +94,6 @@
     <string name="library_error">읽기 기록을 불러올 수 없습니다. 기존 기록은 덮어쓰지 않았습니다.</string>
     <string name="save_error">읽기 위치를 저장하지 못했습니다. 저장 공간을 확인해 주세요.</string>
     <string name="remove_record">기록에서 삭제</string>
-    <string name="remove_record_message">이 문서의 앱 복사본·등록·읽기 기록과 모든 책장 소속을 삭제할까요? 원본 PDF 파일은 삭제하지 않습니다.</string>
     <string name="settings">설정</string>
     <string name="display_settings">테마·밝기·화면 유지</string>
     <string name="app_theme">앱 테마</string>
@@ -157,7 +165,11 @@
     <string name="library_change_error">문서 목록을 저장하지 못했습니다. 기존 목록을 유지했어요. 저장 공간을 확인하고 다시 시도하세요.</string>
     <string name="reselect_one_pdf">다시 연결할 PDF 한 개를 선택하세요.</string>
     <string name="importing_pdfs">PDF를 목록에 추가하고 있습니다…</string>
-    <string name="pdf_import_result">%1$d권 추가 · 기존 %2$d권 · 실패 %3$d권. 등록한 PDF는 앱 전용 공간에서 읽습니다.</string>
+    <string name="pdf_import_added">PDF %1$d개를 추가했어요.</string>
+    <string name="pdf_import_existing">이미 등록된 PDF가 %1$d개 있어요.</string>
+    <string name="pdf_import_failed">PDF %1$d개를 추가하지 못했어요.</string>
+    <string name="pdf_import_none">추가할 PDF가 없어요.</string>
+    <string name="pdf_import_error">PDF를 추가하지 못했어요. 파일을 다시 선택해 주세요.</string>
     <string name="my_library">내 서재</string>
     <string name="library_back">뒤로</string>
     <string name="library_more">더보기</string>

@@ -273,7 +273,7 @@ class LibraryFeaturesDeviceTest {
         try {
             val first = File(directory, "a.pdf").apply { writeText("public synthetic placeholder") }
             val second = File(directory, "b.pdf").apply {
-                writeText("public synthetic placeholder")
+                writeText("public synthetic placeholder!")
             }
             val a = Uri.fromFile(first)
             val b = Uri.fromFile(second)
@@ -317,6 +317,57 @@ class LibraryFeaturesDeviceTest {
             reopened.removeAll(setOf(a.toString(), b.toString()))
             assertTrue(DocumentLibrary(path).list().isEmpty())
             assertTrue(first.exists() && second.exists())
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun samePdfBytesAtDifferentUrisReuseTheRegisteredDocumentAndItsCopy() {
+        val context = instrumentation.targetContext
+        val directory = File(context.cacheDir, "pdf-dedup-${System.nanoTime()}")
+        assertTrue(directory.mkdir())
+        try {
+            val first = File(directory, "first.pdf").apply {
+                writeText("%PDF-1.4\npublic fixture A\n%%EOF\n")
+            }
+            val alias = first.copyTo(File(directory, "same-bytes.pdf"))
+            val different = File(directory, "different.pdf").apply {
+                writeText("%PDF-1.4\npublic fixture B\n%%EOF\n")
+            }
+            assertEquals(first.length(), different.length())
+            val path = File(directory, "records.bin")
+            val library = DocumentLibrary(path)
+            val resolver = context.contentResolver
+            val firstUri = Uri.fromFile(first)
+            val aliasUri = Uri.fromFile(alias)
+            val differentUri = Uri.fromFile(different)
+            assertEquals(
+                PdfImportResult(1, 1, 0),
+                importPdfs(library, resolver, listOf(firstUri, aliasUri), 0, null, "PDF", directory)
+            )
+            val record = library.list().single()
+            assertEquals(firstUri.toString(), record.uri)
+            val reopened = DocumentLibrary(path)
+            reopened.addShelf(Bookshelf("s", "Shelf"))
+            assertEquals(
+                PdfImportResult(1, 1, 0),
+                importPdfs(
+                    reopened,
+                    resolver,
+                    listOf(aliasUri, differentUri),
+                    0,
+                    "s",
+                    "PDF",
+                    directory
+                )
+            )
+            val updated = reopened.snapshot()
+            assertEquals(record, updated.records.single { it.uri == firstUri.toString() })
+            assertEquals(setOf(firstUri.toString(), differentUri.toString()), updated.order.toSet())
+            assertEquals(setOf("s"), updated.memberships[record.uri])
+            assertEquals(2, File(directory, "documents").listFiles().orEmpty().size)
+            assertTrue(first.exists() && alias.exists() && different.exists())
         } finally {
             directory.deleteRecursively()
         }

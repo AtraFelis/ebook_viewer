@@ -139,13 +139,37 @@ internal class BookshelfLibraryView(
             itemsCanFocus = true
         }
     }
+    private val listImportFeedback = style.label(R.string.importing_pdfs, 14f).apply {
+        setTextColor(style.secondary)
+        setPadding(style.dp(16), style.dp(4), style.dp(16), style.dp(8))
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        visibility = View.GONE
+    }
     private val feedback = column().apply {
         addView(status)
         addView(retry)
         addView(reselect)
+        addView(listImportFeedback)
+    }
+    private var transferTarget: String? = null
+    private val transferMessage = style.label(R.string.move_to_bookshelf, 14f).apply {
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+    }
+    private val transferNotice = row().apply {
+        setPadding(style.dp(12), 0, style.dp(4), 0)
+        background = style.shape(style.surface, 12)
+        addView(transferMessage, LayoutParams(0, -2, 1f))
+        addView(style.button(R.string.library_view_shelf) { transferTarget?.let(::enter) })
+        visibility = View.GONE
     }
     private val controls = column().apply {
         addView(feedback)
+        addView(
+            transferNotice,
+            LayoutParams(-1, -2).apply {
+                setMargins(style.dp(16), style.dp(4), style.dp(16), style.dp(4))
+            }
+        )
         addView(toolbar)
         addView(selection)
     }
@@ -228,6 +252,29 @@ internal class BookshelfLibraryView(
         if (active) requestVisibleCovers() else covers.cancel()
     }
 
+    fun showImportFeedback(message: CharSequence?) {
+        listImportFeedback.text = message
+        listImportFeedback.visibility = if (!home && message != null) View.VISIBLE else View.GONE
+    }
+
+    fun showShelfTransfer(source: String, target: Bookshelf, keptSource: Boolean) {
+        if (home || shelfFilter != source) return
+        if (managing || ordering) finishManaging()
+        transferTarget = target.id
+        val message = if (keptSource) {
+            R.string.library_transfer_added
+        } else {
+            R.string.library_transfer_moved
+        }
+        transferMessage.text = context.getString(message, target.name)
+        transferNotice.visibility = View.VISIBLE
+    }
+
+    private fun clearShelfTransfer() {
+        transferTarget = null
+        transferNotice.visibility = View.GONE
+    }
+
     fun close() {
         closed = true
         preferenceDialog?.dismiss()
@@ -244,6 +291,8 @@ internal class BookshelfLibraryView(
             true
         }
         !home -> {
+            showImportFeedback(null)
+            clearShelfTransfer()
             home = true
             shelfFilter = null
             scrollState = homeScrollState
@@ -302,6 +351,8 @@ internal class BookshelfLibraryView(
             shelfDocuments = value.documentsByShelf()
         }
         if (shelfFilter?.isNotEmpty() == true && value.shelves.none { it.id == shelfFilter }) {
+            showImportFeedback(null)
+            clearShelfTransfer()
             home = true
             shelfFilter = null
         }
@@ -520,9 +571,12 @@ internal class BookshelfLibraryView(
     }
 
     private fun enter(filter: String?) {
-        homeScrollState = mainList?.onSaveInstanceState() ?: grid.onSaveInstanceState()
+        if (home) homeScrollState = mainList?.onSaveInstanceState() ?: grid.onSaveInstanceState()
+        showImportFeedback(null)
+        clearShelfTransfer()
         shelfFilter = filter
         home = false
+        managing = false
         ordering = false
         selected.clear()
         render(catalog)
@@ -532,6 +586,7 @@ internal class BookshelfLibraryView(
     private fun more(anchor: View) {
         PopupMenu(context, anchor).apply {
             menu.add(R.string.manage_documents).setOnMenuItemClickListener {
+                clearShelfTransfer()
                 managing = true
                 render(catalog)
                 true

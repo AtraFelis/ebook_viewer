@@ -285,7 +285,15 @@ class MainActivity : Activity() {
             ::refreshLibrary,
             { reportError(R.string.library_change_error) }
         )
-        libraryWorkflow = LibraryWorkflow(this, library, { !reading }, ::refreshLibrary)
+        libraryWorkflow = LibraryWorkflow(
+            this,
+            library,
+            { !reading },
+            ::refreshLibrary,
+            onTransferred = { source, target, keptSource ->
+                homePresentation.showShelfTransfer(source, target, keptSource)
+            }
+        )
         libraryWorkflow.restore(savedInstanceState?.getBundle("libraryWorkflow"))
         homePresentation = ReaderHomeView(
             this,
@@ -498,7 +506,7 @@ class MainActivity : Activity() {
             val uri = savedInstanceState?.getString("sourceUri")
             if (uri == null) {
                 pendingImportMessage?.let {
-                    setStatus(it)
+                    homePresentation.showImportFeedback(it)
                     pendingImportMessage = null
                 }
                 refreshLibrary()
@@ -586,7 +594,8 @@ class MainActivity : Activity() {
         importRunning = true
         val request = PdfOpenRequest()
         importRequest = request
-        setStatus(R.string.importing_pdfs)
+        pendingImportMessage = null
+        homePresentation.showImportFeedback(getString(R.string.importing_pdfs))
         val resolver = applicationContext.contentResolver
         val shelf = importShelf
         val fallbackTitle = getString(R.string.untitled_pdf)
@@ -597,27 +606,30 @@ class MainActivity : Activity() {
             if (isDestroyed) return@execute
             importRunning = false
             result.onSuccess {
-                val message = getString(
-                    R.string.pdf_import_result,
-                    it.added,
-                    it.existing,
-                    it.failed
-                )
+                val messages = buildList {
+                    if (it.added > 0) add(getString(R.string.pdf_import_added, it.added))
+                    if (it.existing > 0) add(getString(R.string.pdf_import_existing, it.existing))
+                    if (it.failed > 0) add(getString(R.string.pdf_import_failed, it.failed))
+                }
+                val message = messages.joinToString("\n").ifEmpty {
+                    getString(R.string.pdf_import_none)
+                }
                 if (reading) {
                     pendingImportMessage = message
                     if (it.failed > 0) Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 } else {
                     clearFailedOpen()
-                    setStatus(message)
+                    setStatus(R.string.ready)
+                    homePresentation.showImportFeedback(message)
                     refreshLibrary()
                 }
             }.onFailure {
+                val message = getString(R.string.pdf_import_error)
                 if (reading) {
-                    val message = getString(R.string.library_change_error)
                     pendingImportMessage = message
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 } else {
-                    reportError(R.string.library_change_error)
+                    homePresentation.showImportFeedback(message)
                 }
             }
         }
@@ -831,8 +843,13 @@ class MainActivity : Activity() {
         homePresentation.setActive(resumed)
         hideTools()
         readingWindow.apply(false)
-        setStatus(pendingImportMessage ?: getString(R.string.ready))
-        pendingImportMessage = null
+        setStatus(R.string.ready)
+        if (importRunning) {
+            homePresentation.showImportFeedback(getString(R.string.importing_pdfs))
+        } else {
+            homePresentation.showImportFeedback(pendingImportMessage)
+            pendingImportMessage = null
+        }
         updatePageIndicator()
         refreshLibrary()
         applyOrientation(orientationMode)

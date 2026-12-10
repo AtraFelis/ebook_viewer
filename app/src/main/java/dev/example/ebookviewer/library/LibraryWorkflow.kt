@@ -48,7 +48,8 @@ internal class LibraryWorkflow(
     private val activity: Activity,
     private val repository: LibraryRepository,
     private val available: () -> Boolean,
-    private val refresh: () -> Unit
+    private val refresh: () -> Unit,
+    private val onTransferred: (String, Bookshelf, Boolean) -> Unit = { _, _, _ -> }
 ) {
     private val style = ReaderStyle(activity)
     private val chrome = LibraryControls(activity)
@@ -219,6 +220,16 @@ internal class LibraryWorkflow(
         }
     }
 
+    private fun transfer(draft: Bundle, source: String, target: Bookshelf) {
+        val uris = selected("uris")
+        val keptSource = source.isNotEmpty() && draft.getBoolean("keep", true)
+        draft.putString("target", target.id)
+        write({ it.transferToShelf(uris, source, target.id, keptSource) }) {
+            dismiss()
+            onTransferred(source, target, keptSource)
+        }
+    }
+
     private fun column() = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
     private fun row() = LinearLayout(activity).apply { gravity = Gravity.CENTER_VERTICAL }
     private fun label(text: String, size: Float = 16f, strong: Boolean = false) =
@@ -309,12 +320,11 @@ internal class LibraryWorkflow(
                 }
                 addView(
                     label(
-                        if (mode ==
-                            "actions"
-                        ) {
-                            shelf?.name.orEmpty()
-                        } else {
-                            activity.getString(title)
+                        when {
+                            mode == "actions" -> shelf?.name.orEmpty()
+                            mode == "add" && shelf != null ->
+                                activity.getString(R.string.library_add_to_named_shelf, shelf.name)
+                            else -> activity.getString(title)
                         },
                         20f,
                         true
@@ -374,6 +384,19 @@ internal class LibraryWorkflow(
             }
             "edit" -> edit(content, footer, draft)
             "move" -> {
+                if (source.isNotEmpty()) {
+                    content.addView(
+                        CheckBox(activity).apply {
+                            setText(R.string.library_keep_source)
+                            setTextColor(style.text)
+                            minimumHeight = style.dp(48)
+                            isChecked = draft.getBoolean("keep", true)
+                            setOnCheckedChangeListener { _, checked ->
+                                draft.putBoolean("keep", checked)
+                            }
+                        }
+                    )
+                }
                 content.addView(
                     chrome.action(R.string.library_new_shelf, LibraryIcon.ADD) {
                         name("move", false)
@@ -394,40 +417,13 @@ internal class LibraryWorkflow(
                         (caption.getChildAt(1).layoutParams as LayoutParams).topMargin = style.dp(4)
                     }
                 }) { index ->
-                    val target = targets[index].id
-                    draft.putString("target", target)
-                    val uris = selected("uris")
-                    val keep = draft.getBoolean("keep", true)
-                    write({ it.transferToShelf(uris, source, target, keep) }) { dismiss() }
+                    transfer(draft, source, targets[index])
                 }
-                footer.setPadding(0, style.dp(8), 0, 0)
-                if (source.isNotEmpty()) {
-                    footer.addView(
-                        CheckBox(activity).apply {
-                            text = activity.getString(R.string.library_keep_source)
-                            setTextColor(style.text)
-                            minimumHeight = style.dp(48)
-                            isChecked = draft.getBoolean("keep", true)
-                            setOnCheckedChangeListener { _, checked ->
-                                draft.putBoolean("keep", checked)
-                            }
-                        }
-                    )
-                }
-                if (error &&
-                    draft.containsKey("target")
-                ) {
+                val failedTarget = targets.firstOrNull { it.id == draft.getString("target") }
+                if (error && failedTarget != null) {
                     footer.addView(
                         chrome.action(R.string.library_retry_save, LibraryIcon.SAVE) {
-                            val target = requireNotNull(draft.getString("target"))
-                            write({
-                                it.transferToShelf(
-                                    selected("uris"),
-                                    source,
-                                    target,
-                                    draft.getBoolean("keep", true)
-                                )
-                            }) { dismiss() }
+                            transfer(draft, source, failedTarget)
                         }
                     )
                 }
@@ -438,11 +434,13 @@ internal class LibraryWorkflow(
                 items(content, documents.size, { index, recycled ->
                     documentRow(documents[index], recycled, documents[index].uri in selected())
                 }) { toggle(documents[it].uri) }
-                if (selected().isNotEmpty()) {
+                val uris = selected()
+                if (uris.isNotEmpty()) {
                     footer.addView(
-                        chrome.action(R.string.library_add_documents, LibraryIcon.ADD) {
-                            val uris = selected()
+                        style.button(R.string.library_add_documents, primary = true) {
                             write({ it.addToShelves(uris, setOf(source)) }) { dismiss() }
+                        }.apply {
+                            text = activity.getString(R.string.library_add_selected, uris.size)
                         }
                     )
                 }
@@ -452,18 +450,33 @@ internal class LibraryWorkflow(
                 val uris = selected("uris")
                 val message = if (mode == "forgetRecent") {
                     activity.getString(R.string.remove_recent_record_message)
-                } else if (draft.getBoolean("single")) {
-                    activity.getString(R.string.remove_record_message)
+                } else if (uris.size == 1) {
+                    activity.getString(R.string.library_remove_document_question)
                 } else {
-                    activity.getString(R.string.remove_selected_message, uris.size)
+                    activity.getString(R.string.library_remove_documents_question, uris.size)
                 }
                 content.addView(
                     label(message).apply {
                         gravity = Gravity.CENTER
-                        setTextColor(style.secondary)
+                        if (mode == "forgetRecent") setTextColor(style.secondary)
                     }
                 )
-                confirmationActions(footer, title) {
+                if (mode == "remove") {
+                    val details = activity.getString(R.string.library_remove_document_details)
+                    content.addView(
+                        label(details, 14f).apply {
+                            gravity = Gravity.CENTER
+                            setTextColor(style.secondary)
+                        },
+                        LayoutParams(-1, -2).apply { topMargin = style.dp(12) }
+                    )
+                }
+                val cancel = if (mode == "remove") {
+                    R.string.library_cancel
+                } else {
+                    android.R.string.cancel
+                }
+                confirmationActions(footer, title, cancel) {
                     write({
                         if (mode == "forgetRecent") it.hideRecent(uris) else it.removeAll(uris)
                     }) { dismiss() }
@@ -554,11 +567,16 @@ internal class LibraryWorkflow(
         root.requestApplyInsets()
     }
 
-    private fun confirmationActions(footer: LinearLayout, action: Int, confirmed: () -> Unit) {
+    private fun confirmationActions(
+        footer: LinearLayout,
+        action: Int,
+        cancel: Int = android.R.string.cancel,
+        confirmed: () -> Unit
+    ) {
         footer.addView(
             row().apply {
                 addView(
-                    style.button(android.R.string.cancel) { back() }.apply {
+                    style.button(cancel) { back() }.apply {
                         setTextColor(style.text)
                         val outline = style.shape(Color.TRANSPARENT, 12).apply {
                             setStroke(style.dp(1), style.border)

@@ -220,6 +220,34 @@ class CompactReaderDeviceTest {
     }
 
     @Test
+    fun importResultAppearsInTheDocumentListWhenItFinishesAfterNavigation() {
+        val activity = ui.launch()
+        try {
+            val root = activity.window.decorView
+            val allDocuments = activity.getString(R.string.all_documents)
+            val expected = activity.getString(R.string.pdf_import_failed, 1)
+            fun hasVisibleResult() = ui.views(root).filterIsInstance<TextView>().any {
+                it.isShown && it.text.toString() == expected
+            }
+            ui.onMain {
+                (activity as MainActivity).importDocuments(listOf(Uri.parse("invalid:fixture")), 0)
+                ui.views(root).filterIsInstance<Button>().first {
+                    it.isShown && it.text.toString() == allDocuments
+                }.performClick()
+            }
+            ui.await("Import result missing from all documents") { hasVisibleResult() }
+            ui.onMain {
+                ui.views(root).first {
+                    it.isShown && it.contentDescription == activity.getString(R.string.library_back)
+                }.performClick()
+            }
+            ui.await("Import result missing after returning home") { hasVisibleResult() }
+        } finally {
+            ui.onMain { activity.finish() }
+        }
+    }
+
+    @Test
     fun importFailureDuringReadingKeepsStatusAndShowsResultOnHome() {
         val activity = ui.launch()
         try {
@@ -230,17 +258,21 @@ class CompactReaderDeviceTest {
             val statusField = MainActivity::class.java.getDeclaredField("status").apply {
                 isAccessible = true
             }
-            val before = ui.onMain { viewer.readingPosition() }
-            val message = ui.onMain {
+            val status = ui.onMain { statusField.get(activity) as TextView }
+            val ready = activity.getString(R.string.document_ready, 100)
+            ui.await("Sample page catalog did not finish") { status.text.toString() == ready }
+            val before = ui.onMain {
+                val position = viewer.readingPosition()
                 (activity as MainActivity).importDocuments(listOf(Uri.parse("invalid:fixture")), 0)
-                (statusField.get(activity) as TextView).text.toString()
+                assertEquals(ready, status.text.toString())
+                position
             }
             ui.await("Import failure was discarded during reading") {
                 pending.get(activity) != null
             }
-            val expected = activity.getString(R.string.pdf_import_result, 0, 0, 1, 0)
+            val expected = activity.getString(R.string.pdf_import_failed, 1)
             ui.onMain {
-                assertEquals(message, (statusField.get(activity) as TextView).text.toString())
+                assertEquals(ready, status.text.toString())
                 assertEquals(before, viewer.readingPosition())
                 assertEquals(expected, pending.get(activity))
                 viewer.performClick()

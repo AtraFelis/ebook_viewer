@@ -10,6 +10,7 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.ImageButton
+import android.widget.TextView
 import dev.example.ebookviewer.data.Bookshelf
 import dev.example.ebookviewer.data.DocumentLibrary
 import dev.example.ebookviewer.data.LibraryRepository
@@ -57,7 +58,8 @@ class LibraryDeletionDeviceTest {
         fun click(label: Int) = views().filterIsInstance<Button>().first {
             val confirmation = current().capture()?.getString("mode") in setOf("confirm", "remove")
             val text = if (confirmation &&
-                label != android.R.string.cancel
+                label != android.R.string.cancel &&
+                label != R.string.library_cancel
             ) {
                 R.string.library_confirm_delete
             } else {
@@ -72,7 +74,7 @@ class LibraryDeletionDeviceTest {
                     views().filterIsInstance<Button>().all { it.width > 0 }
             }.getOrDefault(false)
         }
-        fun assertCenteredDialog() {
+        fun assertCenteredDialog(cancel: Int = android.R.string.cancel) {
             val window = requireNotNull(dialog().window)
             assertEquals(Gravity.CENTER, window.attributes.gravity)
             assertTrue(window.attributes.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND != 0)
@@ -87,7 +89,7 @@ class LibraryDeletionDeviceTest {
             assertTrue(content.width < activity.resources.displayMetrics.widthPixels)
             val buttons = views().filterIsInstance<Button>()
             assertEquals(2, buttons.size)
-            assertEquals(activity.getString(android.R.string.cancel), buttons[0].text)
+            assertEquals(activity.getString(cancel), buttons[0].text)
             assertEquals(activity.getString(R.string.library_confirm_delete), buttons[1].text)
             assertTrue(buttons.all { it.compoundDrawables.all { drawable -> drawable == null } })
             val location = IntArray(2)
@@ -129,8 +131,13 @@ class LibraryDeletionDeviceTest {
                 image.recycle()
             }
             ui.onMain {
-                assertCenteredDialog()
-                click(android.R.string.cancel)
+                assertCenteredDialog(R.string.library_cancel)
+                assertTrue(
+                    views().filterIsInstance<TextView>().any {
+                        it.text == activity.getString(R.string.library_remove_document_details)
+                    }
+                )
+                click(R.string.library_cancel)
             }
             assertEquals(3, DocumentLibrary(path).list().size)
             ui.onMain { current().remove(setOf(records[0].uri, records[2].uri)) }
@@ -145,7 +152,7 @@ class LibraryDeletionDeviceTest {
             }
             awaitMode("remove")
             ui.onMain {
-                assertCenteredDialog()
+                assertCenteredDialog(R.string.library_cancel)
                 click(R.string.remove_selected)
             }
             ui.await("Document deletion did not finish") { current().capture() == null }
