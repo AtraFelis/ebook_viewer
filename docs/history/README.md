@@ -4,6 +4,7 @@
 
 ## 주요 완료 근거
 
+- [2026-12-10 PDF 추가 중복 등록 수정](2026-12-10-02-pdf-import-deduplication.md)
 - [2026-12-10 PDF 추가와 책장 조작 안내](2026-12-10-01-library-action-feedback.md)
 
 - [2026-12-04 Antigravity의 Gradle 소스 검증](2026-12-04-03-antigravity-gradle-sources.md)

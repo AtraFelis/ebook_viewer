@@ -4,6 +4,8 @@
 
 ## 현재 상태
 
+파일 선택기가 동일 PDF에 서로 다른 URI를 반환해도 저장된 파일과 내용이 같으면 기존 문서를 사용한다. API 36 파일 선택기에서 재선택 시 안내가 뜨고 목록에 한 건이 남는 것을 확인했다. [검증 기록](docs/history/2026-12-10-02-pdf-import-deduplication.md)
+
 `codex/library-action-feedback`에서 PDF 추가 결과, 책장 이동 완료 안내, 등록 문서 추가 버튼, 문서 삭제 확인 문구를 변경했다. API 36 기본 화면에서 네 흐름을 확인했다. [디자인](docs/design.md#android-앱-반영-및-확인) · [검증 기록](docs/history/2026-12-10-01-library-action-feedback.md)
 
 Antigravity의 `:reader-core:compileClasspath` 가져오기 실패를 동일한 소스 JAR 요청으로 재현했다. Maven Central 배포본과 공개 체크섬을 확인하고 소스 JAR 2개의 SHA-256을 등록했다. strict 소스 검증·debug 빌드·단위 100개가 통과했다. Antigravity 화면에서 재가져오기는 미확인이다. [검증 기록](docs/history/2026-12-04-03-antigravity-gradle-sources.md).
