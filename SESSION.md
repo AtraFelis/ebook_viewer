@@ -4,6 +4,8 @@
 
 ## 현재 상태
 
+[PR #40](https://github.com/AtraFelis/ebook_viewer/pull/40)의 첫 Android CI 두 건과 CodeRabbit 검토가 완료됐다. PDF 추가 중 화면을 이동했을 때의 결과 안내와 책장 관리 종료 후 도착한 이동 완료 안내를 보완했다. [검증 기록](docs/history/2026-12-10-03-library-feedback-review.md)
+
 파일 선택기가 동일 PDF에 서로 다른 URI를 반환해도 저장된 파일과 내용이 같으면 기존 문서를 사용한다. API 36 파일 선택기에서 재선택 시 안내가 뜨고 목록에 한 건이 남는 것을 확인했다. [검증 기록](docs/history/2026-12-10-02-pdf-import-deduplication.md)
 
 `codex/library-action-feedback`에서 PDF 추가 결과, 책장 이동 완료 안내, 등록 문서 추가 버튼, 문서 삭제 확인 문구를 변경했다. API 36 기본 화면에서 네 흐름을 확인했다. [디자인](docs/design.md#android-앱-반영-및-확인) · [검증 기록](docs/history/2026-12-10-01-library-action-feedback.md)

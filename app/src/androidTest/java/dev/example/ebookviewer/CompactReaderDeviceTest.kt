@@ -220,6 +220,34 @@ class CompactReaderDeviceTest {
     }
 
     @Test
+    fun importResultAppearsInTheDocumentListWhenItFinishesAfterNavigation() {
+        val activity = ui.launch()
+        try {
+            val root = activity.window.decorView
+            val allDocuments = activity.getString(R.string.all_documents)
+            val expected = activity.getString(R.string.pdf_import_failed, 1)
+            fun hasVisibleResult() = ui.views(root).filterIsInstance<TextView>().any {
+                it.isShown && it.text.toString() == expected
+            }
+            ui.onMain {
+                (activity as MainActivity).importDocuments(listOf(Uri.parse("invalid:fixture")), 0)
+                ui.views(root).filterIsInstance<Button>().first {
+                    it.isShown && it.text.toString() == allDocuments
+                }.performClick()
+            }
+            ui.await("Import result missing from all documents") { hasVisibleResult() }
+            ui.onMain {
+                ui.views(root).first {
+                    it.isShown && it.contentDescription == activity.getString(R.string.library_back)
+                }.performClick()
+            }
+            ui.await("Import result missing after returning home") { hasVisibleResult() }
+        } finally {
+            ui.onMain { activity.finish() }
+        }
+    }
+
+    @Test
     fun importFailureDuringReadingKeepsStatusAndShowsResultOnHome() {
         val activity = ui.launch()
         try {

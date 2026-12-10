@@ -46,7 +46,10 @@ internal class ReaderHomeView(
         library.render(value)
     }
 
-    fun showImportFeedback(message: CharSequence?) = header.showImportFeedback(message)
+    fun showImportFeedback(message: CharSequence?) {
+        header.showImportFeedback(message)
+        library.showImportFeedback(message)
+    }
 
     fun showShelfTransfer(source: String, target: Bookshelf, keptSource: Boolean) =
         library.showShelfTransfer(source, target, keptSource)

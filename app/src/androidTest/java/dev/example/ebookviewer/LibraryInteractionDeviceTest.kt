@@ -218,6 +218,7 @@ class LibraryInteractionDeviceTest {
         }
         val catalog = LibraryCatalog(records).addShelf(Bookshelf("source", "Public source"))
             .addToShelves(setOf("fixture:0", "fixture:1"), setOf("source"))
+        val destination = Bookshelf("destination", "Public destination")
         var view: BookshelfLibraryView? = null
         var opened = 0
         var moved = emptySet<String>()
@@ -357,6 +358,14 @@ class LibraryInteractionDeviceTest {
                     View.GONE,
                     root().findViewById<View>(R.id.library_document_actions).visibility
                 )
+                val library = requireNotNull(view)
+                library.render(catalog.addShelf(destination))
+                library.showShelfTransfer("source", destination, keptSource = false)
+                assertEquals("source", library.shelfFilter)
+                ui.views(root()).filterIsInstance<Button>().first {
+                    it.isShown && it.text == activity.getString(R.string.library_view_shelf)
+                }.performClick()
+                assertEquals(destination.id, library.shelfFilter)
             }
         } finally {
             ui.onMain {
