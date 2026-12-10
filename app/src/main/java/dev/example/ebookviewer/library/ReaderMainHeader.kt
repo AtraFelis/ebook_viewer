@@ -27,6 +27,11 @@ internal class ReaderMainHeader(
     private val style = ReaderStyle(context)
     private val controls = LibraryControls(context)
     private val resume = column().apply { id = R.id.recent_documents }
+    private val importFeedback = secondaryLabel(R.string.importing_pdfs, 14f).apply {
+        gravity = Gravity.CENTER
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        visibility = View.GONE
+    }
     val view = column().apply {
         setPadding(style.dp(24), style.dp(24), style.dp(24), 0)
         addView(
@@ -44,6 +49,12 @@ internal class ReaderMainHeader(
             },
             16
         )
+        spaced(importFeedback, 4)
+    }
+
+    fun showImportFeedback(message: CharSequence?) {
+        importFeedback.text = message
+        importFeedback.visibility = if (message == null) View.GONE else View.VISIBLE
     }
 
     fun render(catalog: LibraryCatalog) {

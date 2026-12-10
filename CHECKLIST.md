@@ -1,6 +1,8 @@
 # CHECKLIST.md — 완료 판정
 
-최종 갱신: 2026-12-04. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
+최종 갱신: 2026-12-10. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
+
+- [x] PDF 추가 결과·책장 이동 완료 안내·책장의 등록 문서 추가·문서 삭제 확인을 API 36 기본 화면에서 확인. 앱 단위 테스트 73개, 계측 3개, Lint와 ktlint 통과. [검증 기록](docs/history/2026-12-10-01-library-action-feedback.md)
 
 - [x] Antigravity 가져오기의 소스 JAR 2개 누락을 strict 모드에서 재현하고 Maven Central 대조 후 같은 요청·debug 빌드·단위 100개 통과. IDE 화면 재가져오기는 미확인. [검증 기록](docs/history/2026-12-04-03-antigravity-gradle-sources.md).
 

@@ -579,7 +579,9 @@ class LibraryInteractionDeviceTest {
                 val checks = ui.views(decor()).filterIsInstance<CheckBox>()
                 assertTrue(checks.size >= 2)
                 checks.first().performClick()
-                click(R.string.library_add_documents)
+                ui.views(decor()).filterIsInstance<Button>().first {
+                    it.text == activity.getString(R.string.library_add_selected, 1)
+                }.performClick()
             }
             ui.await("Registered addition did not complete") { current().capture() == null }
             assertEquals(

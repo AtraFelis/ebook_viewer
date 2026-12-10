@@ -230,17 +230,21 @@ class CompactReaderDeviceTest {
             val statusField = MainActivity::class.java.getDeclaredField("status").apply {
                 isAccessible = true
             }
-            val before = ui.onMain { viewer.readingPosition() }
-            val message = ui.onMain {
+            val status = ui.onMain { statusField.get(activity) as TextView }
+            val ready = activity.getString(R.string.document_ready, 100)
+            ui.await("Sample page catalog did not finish") { status.text.toString() == ready }
+            val before = ui.onMain {
+                val position = viewer.readingPosition()
                 (activity as MainActivity).importDocuments(listOf(Uri.parse("invalid:fixture")), 0)
-                (statusField.get(activity) as TextView).text.toString()
+                assertEquals(ready, status.text.toString())
+                position
             }
             ui.await("Import failure was discarded during reading") {
                 pending.get(activity) != null
             }
-            val expected = activity.getString(R.string.pdf_import_result, 0, 0, 1, 0)
+            val expected = activity.getString(R.string.pdf_import_failed, 1)
             ui.onMain {
-                assertEquals(message, (statusField.get(activity) as TextView).text.toString())
+                assertEquals(ready, status.text.toString())
                 assertEquals(before, viewer.readingPosition())
                 assertEquals(expected, pending.get(activity))
                 viewer.performClick()
