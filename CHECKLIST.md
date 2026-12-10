@@ -1,8 +1,8 @@
 # CHECKLIST.md — 완료 판정
 
-최종 갱신: 2026-12-10. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
+최종 갱신: 2026-12-11. 실제 근거가 있는 범위만 완료로 표시한다. 현재 상태는 [SESSION](SESSION.md), 상세 실행은 [이력 목차](docs/history/README.md)를 따른다.
 
-- [x] PR #40의 첫 CI 2건과 CodeRabbit 검토 확인. 타당한 지적 2건을 반영하고 앱·계측·릴리스 빌드, 단위 100개, 기기 검사 5개, Lint·ktlint·APK 식별자를 확인했다. [검증 기록](docs/history/2026-12-10-03-library-feedback-review.md)
+- [x] PR #40 CodeRabbit 지적 2건 수정·해결. 앱·계측·릴리스 빌드, 단위 100개, 기기 검사 5개, Lint·ktlint·APK 식별자와 최종 PR·푸시 CI 및 병합 후 main CI 통과. 수정 커밋의 전체 재검토는 사용 한도로 건너뜀. [검증 기록](docs/history/2026-12-10-03-library-feedback-review.md)
 
 - [x] API 36 파일 선택기에서 같은 PDF를 두 번 선택해 등록 1건 및 기등록 안내를 확인했다. 단위 100개, 관련 계측 4개, Lint와 ktlint 통과. [검증 기록](docs/history/2026-12-10-02-pdf-import-deduplication.md)
 

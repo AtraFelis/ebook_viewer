@@ -1,10 +1,10 @@
 # SESSION.md — 세션 인수인계
 
-최종 갱신: 2026-12-10 (Asia/Seoul).
+최종 갱신: 2026-12-11 (Asia/Seoul).
 
 ## 현재 상태
 
-[PR #40](https://github.com/AtraFelis/ebook_viewer/pull/40)의 첫 Android CI 두 건과 CodeRabbit 검토가 완료됐다. PDF 추가 중 화면을 이동했을 때의 결과 안내와 책장 관리 종료 후 도착한 이동 완료 안내를 보완했다. [검증 기록](docs/history/2026-12-10-03-library-feedback-review.md)
+[PR #40](https://github.com/AtraFelis/ebook_viewer/pull/40)이 12월 11일 00:40(KST)에 `main`에 병합됐다(`86fd1c1`). 최종 PR·푸시 CI와 병합 후 main CI가 통과했다. CodeRabbit 지적 두 건은 수정하고 해결 처리했으며, 수정 커밋의 전체 재검토는 사용 한도로 건너뛰었다. [검증 기록](docs/history/2026-12-10-03-library-feedback-review.md)
 
 파일 선택기가 동일 PDF에 서로 다른 URI를 반환해도 저장된 파일과 내용이 같으면 기존 문서를 사용한다. API 36 파일 선택기에서 재선택 시 안내가 뜨고 목록에 한 건이 남는 것을 확인했다. [검증 기록](docs/history/2026-12-10-02-pdf-import-deduplication.md)
 
