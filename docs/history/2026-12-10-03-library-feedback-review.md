@@ -12,3 +12,9 @@
   - `compact`: `importResultAppearsInTheDocumentListWhenItFinishesAfterNavigation`, `importFailureDuringReadingKeepsStatusAndShowsResultOnHome`
   - `libraryInteraction`: `compactListKeepsTitlesAndScopeSpecificSelectionFooter`, `moveAndRegisteredDocumentPickerPreserveOtherShelvesAndDrafts`
   - `libraryFeatures`: `samePdfBytesAtDifferentUrisReuseTheRegisteredDocumentAndItsCopy`
+
+## 게시 및 원격 결과
+
+- `bf2a3ef`를 PR #40의 기존 브랜치에 푸시했다. 해당 head의 [PR CI](https://github.com/AtraFelis/ebook_viewer/actions/runs/48568693579)와 [푸시 CI](https://github.com/AtraFelis/ebook_viewer/actions/runs/48568674120)가 모두 통과했다. 인라인 지적 두 건에 수정·검증 결과를 답하고 해결 상태를 확인했다.
+- [첫 코드 리뷰](https://github.com/AtraFelis/ebook_viewer/pull/40#pullrequestreview-6281735031)는 `997a8f1`에 실제 제출됐다. `bf2a3ef`의 [수동 재검토 요청](https://github.com/AtraFelis/ebook_viewer/pull/40#issuecomment-7589334163)은 [포함 리뷰 한도](https://github.com/AtraFelis/ebook_viewer/pull/40#issuecomment-7588922125)로 건너뛰었다. [스레드 후속 응답](https://github.com/AtraFelis/ebook_viewer/pull/40#pullrequestreview-6281838585)과 체크의 SUCCESS는 새 코드 리뷰 완료 근거가 아니다.
+- 사용자가 2026-12-11 00:40(KST)에 [PR #40](https://github.com/AtraFelis/ebook_viewer/pull/40)을 `main`에 병합했다. 병합 커밋 `86fd1c1`의 [main CI](https://github.com/AtraFelis/ebook_viewer/actions/runs/48583241528)가 통과했다. 현재 작업 트리에서 로컬 `main`을 같은 커밋으로 fast-forward했다. 이후 정리는 Markdown 문서만 수정해 앱 테스트를 다시 실행하지 않았다.
